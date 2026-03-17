@@ -1,15 +1,11 @@
-name: "Task 3: Terraform Simulation"
+name: "Task 3: Real CD Deployment"
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+    branches: [ "main" ]
 
 jobs:
-  simulate-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -18,13 +14,17 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
+      - name: Set up Kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBE_CONFIG_DATA }}" | base64 -d > ~/.kube/config
+          # Set permissions for security
+          chmod 600 ~/.kube/config
+
       - name: Terraform Init
-        run: terraform init -backend=false
+        run: terraform init
         working-directory: ./terraform
 
-      - name: Terraform Validate
-        run: terraform validate
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
         working-directory: ./terraform
-
-      - name: Simulation Success Message
-        run: echo "Terraform code is valid!"
