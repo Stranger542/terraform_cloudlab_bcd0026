@@ -1,0 +1,14 @@
+# Terraform local state and plugins
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# OS generated files
+.DS_Store
+thumbs.db
